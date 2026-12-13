@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Stretch Break</title>
+  <meta name="description" content="Stretch reminders with guided stick-figure stretches for PC gamers, console gamers and desk workers.">
+  <meta name="theme-color" content="#121722">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="stylesheet" href="styles.css?v=1">
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="logo" aria-hidden="true"></span> Stretch Break</div>
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="home" role="tab">Home</button>
+      <button class="tab" data-tab="library" role="tab">Stretches</button>
+      <button class="tab" data-tab="settings" role="tab">Reminders</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ================= HOME ================= -->
+    <section id="home" class="view active">
+      <div class="grid">
+        <div class="card next">
+          <div class="label">Next stretch break</div>
+          <div id="countdown" class="countdown">--:--</div>
+          <div id="nextSub" class="sub"></div>
+          <div class="row">
+            <button id="startNow" class="btn primary big">Start a break now</button>
+          </div>
+          <div class="row small-btns">
+            <button class="btn ghost" data-pause="60">Pause 1 h</button>
+            <button class="btn ghost" data-pause="120">Pause 2 h</button>
+            <button class="btn ghost" data-pause="tomorrow">Until tomorrow</button>
+            <button id="resume" class="btn ghost hidden">Resume reminders</button>
+          </div>
+          <div id="otherTimers" class="other"></div>
+        </div>
+
+        <div class="card streak">
+          <div class="label">Streak</div>
+          <div class="streak-main"><span class="flame" aria-hidden="true">🔥</span><span id="streakDays">0</span><span class="unit">days</span></div>
+          <div class="sub" id="todayLine">0 of 3 breaks today</div>
+          <div class="goalbar"><div id="goalFill"></div></div>
+          <div class="week" id="week"></div>
+          <div class="sub dim" id="bestLine"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="label">What are you doing?</div>
+        <div class="setups" id="setups"></div>
+        <div class="split">
+          <div>
+            <div class="label">Focus on</div>
+            <div class="chips" id="areas"></div>
+          </div>
+          <div>
+            <div class="label">Break length</div>
+            <div class="seg" id="lengths">
+              <button data-len="quick">Quick</button>
+              <button data-len="standard">Standard</button>
+              <button data-len="long">Long</button>
+            </div>
+          </div>
+        </div>
+        <div class="label">Your next break <span id="routineTime" class="dim"></span></div>
+        <div class="routine" id="routinePreview"></div>
+        <div class="row"><button id="shuffle" class="btn ghost">Shuffle</button></div>
+      </div>
+
+      <p class="disclaimer">Stretch gently and stop if anything hurts. This is general wellness guidance, not medical advice.</p>
+    </section>
+
+    <!-- ================= LIBRARY ================= -->
+    <section id="library" class="view">
+      <div class="chips filter" id="libFilter"></div>
+      <div class="lib" id="lib"></div>
+    </section>
+
+    <!-- ================= SETTINGS ================= -->
+    <section id="settings" class="view">
+      <div class="card">
+        <div class="label">Stretch breaks</div>
+        <label class="field">Remind me every
+          <select id="interval">
+            <option value="20">20 minutes</option>
+            <option value="30">30 minutes</option>
+            <option value="45">45 minutes</option>
+            <option value="60">1 hour</option>
+            <option value="90">1.5 hours</option>
+            <option value="120">2 hours</option>
+            <option value="custom">Custom…</option>
+          </select>
+          <input id="intervalCustom" type="number" min="5" max="480" step="5" class="hidden" aria-label="Custom minutes">
+        </label>
+        <label class="field">Daily goal
+          <select id="goal">
+            <option value="1">1 break</option><option value="2">2 breaks</option><option value="3">3 breaks</option>
+            <option value="4">4 breaks</option><option value="5">5 breaks</option><option value="6">6 breaks</option><option value="8">8 breaks</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="card">
+        <div class="label">Posture checks</div>
+        <label class="switch"><input type="checkbox" id="postureOn"> Quick posture reminders</label>
+        <label class="field">Every
+          <select id="postureEvery">
+            <option value="10">10 minutes</option><option value="15">15 minutes</option><option value="20">20 minutes</option>
+            <option value="30">30 minutes</option><option value="45">45 minutes</option>
+          </select>
+        </label>
+        <p class="sub dim">A short nudge: sit back, feet flat, shoulders down, screen at eye level. No timer, just a check.</p>
+      </div>
+
+      <div class="card">
+        <div class="label">Eye breaks</div>
+        <label class="switch"><input type="checkbox" id="eyesOn"> 20-20-20 eye reminders</label>
+        <label class="field">Every
+          <select id="eyesEvery">
+            <option value="20">20 minutes</option><option value="30">30 minutes</option><option value="45">45 minutes</option>
+          </select>
+        </label>
+        <p class="sub dim">Look at something 20 feet away for 20 seconds, with a little timer.</p>
+      </div>
+
+      <div class="card">
+        <div class="label">When to remind me</div>
+        <label class="switch"><input type="checkbox" id="hoursOn"> Only between</label>
+        <div class="field"><input type="time" id="hoursFrom"> and <input type="time" id="hoursTo"></div>
+        <label class="switch"><input type="checkbox" id="sound"> Play a soft chime</label>
+        <label class="switch"><input type="checkbox" id="voice"> Read stretch names out loud during a break</label>
+        <div class="row">
+          <button id="notifBtn" class="btn">Turn on desktop notifications</button>
+          <button id="testBtn" class="btn ghost">Test a reminder</button>
+        </div>
+        <p class="sub dim" id="notifNote">Reminders work while this page is open in a tab, even in the background. Install it (the icon in your browser's address bar) to keep it in its own window.</p>
+      </div>
+
+      <div class="card">
+        <div class="label">Your data</div>
+        <p class="sub dim">Everything stays in this browser. Nothing is sent anywhere.</p>
+        <button id="resetStats" class="btn ghost danger">Reset streak and history</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= REMINDER POPUP ================= -->
+  <div id="nudge" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="nudgeTitle">
+    <div class="sheet">
+      <div class="nudge-fig" id="nudgeFig"></div>
+      <h2 id="nudgeTitle">Time to stretch</h2>
+      <p id="nudgeText" class="sub"></p>
+      <div class="row center" id="nudgeBtns"></div>
+    </div>
+  </div>
+
+  <!-- ================= GUIDED PLAYER ================= -->
+  <div id="player" class="player hidden" role="dialog" aria-modal="true" aria-label="Guided stretch">
+    <div class="player-top">
+      <div id="pStep" class="dim">Stretch 1 of 5</div>
+      <button id="pClose" class="btn ghost" aria-label="End break">End</button>
+    </div>
+    <div class="player-body">
+      <div class="stage">
+        <svg id="pFig" viewBox="0 0 200 200" aria-hidden="true"></svg>
+        <div id="pSide" class="side-badge hidden"></div>
+      </div>
+      <div class="pinfo">
+        <h2 id="pName">Stretch</h2>
+        <ol id="pCues" class="cues"></ol>
+        <div class="timer">
+          <svg viewBox="0 0 120 120" class="ring">
+            <circle cx="60" cy="60" r="52" class="ring-bg"/>
+            <circle cx="60" cy="60" r="52" class="ring-fg" id="pRing"/>
+          </svg>
+          <div class="time"><div id="pTime">0</div><div id="pPhase" class="dim">Get ready</div></div>
+        </div>
+        <div class="row center">
+          <button id="pPrev" class="btn ghost" aria-label="Previous stretch">◀ Back</button>
+          <button id="pPause" class="btn primary">Pause</button>
+          <button id="pNext" class="btn ghost" aria-label="Next stretch">Skip ▶</button>
+        </div>
+        <div id="pUpNext" class="sub dim"></div>
+      </div>
+    </div>
+    <div id="pDone" class="done hidden">
+      <div class="big-emoji">🎉</div>
+      <h2>Nice work!</h2>
+      <p id="pDoneText" class="sub"></p>
+      <button id="pDoneBtn" class="btn primary big">Back to it</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="figure.js?v=1"></script>
+  <script src="stretches.js?v=1"></script>
+  <script src="app.js?v=1"></script>
+</body>
+</html>
