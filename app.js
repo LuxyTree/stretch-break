@@ -237,7 +237,10 @@
     } else {
       title = 'Eye break';
       body = 'Look at something at least 20 feet (6 m) away for 20 seconds.';
-      showNudge(byId['eye-20'], title, body, [['Done', 'primary', closeNudge]], 20, true);
+      showNudge(byId['eye-20'], title, body, [
+        ['Start 20s', 'primary', startEyeTimer],
+        ['Skip', 'ghost', closeNudge],
+      ]);
     }
     notify(kind, title, body);
   }
@@ -262,15 +265,28 @@
     $('nudge').classList.remove('hidden');
     box.firstChild.focus();
     clearInterval(nudgeTimer);
-    if (autoClose) {
-      const end = Date.now() + autoClose * 1000;
-      const first = box.firstChild, label = first.textContent;
-      nudgeTimer = setInterval(() => {
-        const left = Math.ceil((end - Date.now()) / 1000);
-        if (countdown) first.textContent = left > 0 ? `${label} (${left})` : label;
-        if (left <= 0) { clearInterval(nudgeTimer); if (countdown) go(); closeNudge(); }
-      }, 250);
-    }
+    if (autoClose) runNudgeTimer(autoClose, countdown);
+  }
+  // Eye break waits for the user to press Start, then counts down 20 seconds.
+  function startEyeTimer() {
+    $('nudgeText').textContent = 'Keep looking far away. The popup closes by itself.';
+    const box = $('nudgeBtns'); box.innerHTML = '';
+    const b = document.createElement('button');
+    b.className = 'btn primary'; b.textContent = 'Done'; b.onclick = closeNudge;
+    box.appendChild(b); b.focus();
+    clearInterval(nudgeTimer);
+    flashTitle(false);
+    runNudgeTimer(20, true);
+  }
+  function runNudgeTimer(seconds, countdown) {
+    const end = Date.now() + seconds * 1000;
+    const first = $('nudgeBtns').firstChild, label = first.textContent;
+    if (countdown) first.textContent = `${label} (${seconds})`;
+    nudgeTimer = setInterval(() => {
+      const left = Math.ceil((end - Date.now()) / 1000);
+      if (countdown) first.textContent = left > 0 ? `${label} (${left})` : label;
+      if (left <= 0) { clearInterval(nudgeTimer); if (countdown) go(); closeNudge(); }
+    }, 250);
   }
   function closeNudge() {
     clearInterval(nudgeTimer);
