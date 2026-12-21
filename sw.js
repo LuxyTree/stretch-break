@@ -1,7 +1,7 @@
 // Offline support and notification clicks.
 // Bump VERSION whenever you change a file so browsers pick up the update.
-const VERSION = 'stretchbreak-v1';
-const FILES = ['./', 'index.html', 'styles.css?v=1', 'figure.js?v=1', 'stretches.js?v=1', 'app.js?v=1', 'manifest.webmanifest',
+const VERSION = 'stretchbreak-v2';
+const FILES = ['./', 'index.html', 'styles.css?v=2', 'figure.js?v=1', 'stretches.js?v=2', 'walk.js?v=2', 'app.js?v=2', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'icons/mark.svg'];
 
 self.addEventListener('install', (e) => {
