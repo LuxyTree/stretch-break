@@ -10,13 +10,14 @@
   <link rel="icon" href="icons/icon-192.png">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <link rel="stylesheet" href="styles.css?v=1">
+  <link rel="stylesheet" href="styles.css?v=2">
 </head>
 <body>
   <header class="top">
     <div class="brand"><span class="logo" aria-hidden="true"></span> Stretch Break</div>
     <nav class="tabs" role="tablist">
       <button class="tab active" data-tab="home" role="tab">Home</button>
+      <button class="tab" data-tab="walk" role="tab">Walk</button>
       <button class="tab" data-tab="library" role="tab">Stretches</button>
       <button class="tab" data-tab="settings" role="tab">Reminders</button>
     </nav>
@@ -52,6 +53,20 @@
         </div>
       </div>
 
+
+      <div class="card stepcard">
+        <div class="stepcard-main">
+          <div class="label">Steps today</div>
+          <div class="steps-main"><span id="hSteps">0</span><span class="unit">/ <span id="hGoal">5,000</span></span></div>
+          <div class="goalbar"><div id="hFill" class="stepfill"></div></div>
+          <div class="sub dim" id="hStepLine"></div>
+        </div>
+        <div class="stepcard-side">
+          <button id="hWalk" class="btn primary">Start a walk</button>
+          <button class="btn ghost" data-gotab="walk">Walk plan</button>
+        </div>
+      </div>
+
       <div class="card">
         <div class="label">What are you doing?</div>
         <div class="setups" id="setups"></div>
@@ -75,6 +90,96 @@
       </div>
 
       <p class="disclaimer">Stretch gently and stop if anything hurts. This is general wellness guidance, not medical advice.</p>
+    </section>
+
+
+    <!-- ================= WALK ================= -->
+    <section id="walk" class="view">
+      <div class="grid">
+        <div class="card">
+          <div class="label">Steps today</div>
+          <div class="steps-main"><span id="wSteps">0</span><span class="unit">/ <span id="wGoal">5,000</span> steps</span></div>
+          <div class="goalbar"><div id="wFill" class="stepfill"></div></div>
+          <div class="sub" id="wLeftLine"></div>
+          <div class="row"><button id="wStart" class="btn primary big">Start a walk</button></div>
+          <div class="row small-btns">
+            <button class="btn ghost" data-addsteps="500">+500 steps</button>
+            <button class="btn ghost" data-addsteps="1000">+1,000 steps</button>
+            <button class="btn ghost" id="wFixToggle">Add or fix steps…</button>
+          </div>
+          <div class="row small-btns hidden" id="wFix">
+            <input id="wFixInput" type="number" min="0" max="100000" step="100" placeholder="steps" aria-label="Steps">
+            <button class="btn" id="wFixAdd">Add these</button>
+            <button class="btn ghost" id="wFixSet">Set today's total</button>
+          </div>
+          <div id="wNext" class="other"></div>
+        </div>
+
+        <div class="card">
+          <div class="label">Step streak</div>
+          <div class="streak-main"><span class="shoe" aria-hidden="true">👟</span><span id="wStreak">0</span><span class="unit">days</span></div>
+          <div class="sub" id="wTodayLine"></div>
+          <div class="week" id="wWeek"></div>
+          <div class="sub dim" id="wBest"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="label">Your plan to hit the goal</div>
+        <div class="tiles" id="wTiles"></div>
+        <p id="wPlanText" class="sub"></p>
+        <div class="label spaced">Speed finder <span class="dim lc">· mph you'd need with <span id="wLenLbl">20</span>-minute sessions</span></div>
+        <div class="speeds" id="wSpeeds"></div>
+      </div>
+
+      <div class="card">
+        <div class="label">Today's walk + stretch schedule</div>
+        <ol class="timeline" id="wTimeline"></ol>
+        <p class="sub dim" id="wTimelineNote"></p>
+      </div>
+
+      <div class="card">
+        <div class="label">Walk settings</div>
+        <label class="field">Daily step goal
+          <input id="stepGoal" type="number" min="500" max="50000" step="500"> steps</label>
+        <label class="field">Treadmill speed
+          <input id="walkMph" type="number" min="0.5" max="8" step="0.1"> mph</label>
+        <label class="field">Each session lasts
+          <input id="walkLen" type="number" min="5" max="120" step="5"> minutes</label>
+        <label class="field">Step length
+          <input id="stepIn" type="number" min="15" max="45" step="0.5"> inches
+          <span class="dim" id="spmLine"></span></label>
+        <p class="sub dim">Step length is about 0.41 × your height (5'10" is about 29 in). Slower treadmill walking is usually shorter, so 24 to 27 inches is a good start. For a better estimate, calibrate it below.</p>
+        <div class="field calib">Calibrate: my phone or watch counted
+          <input id="calSteps" type="number" min="50" max="20000" step="10" placeholder="steps" aria-label="Steps counted"> steps in
+          <input id="calMin" type="number" min="1" max="120" step="1" placeholder="min" aria-label="Minutes walked"> min at my speed
+          <button class="btn" id="calBtn">Use this</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="label">Mix walking with stretching</div>
+        <label class="field">Walk reminders
+          <select id="walkMode">
+            <option value="spread">Spread my sessions through the day</option>
+            <option value="alternate">Swap every other stretch break for a walk</option>
+            <option value="every">Every few hours</option>
+            <option value="off">Off (I'll start walks myself)</option>
+          </select>
+        </label>
+        <label class="field" id="walkEveryRow">Every
+          <select id="walkEvery">
+            <option value="45">45 minutes</option><option value="60">1 hour</option><option value="90">1.5 hours</option>
+            <option value="120">2 hours</option><option value="180">3 hours</option>
+          </select>
+        </label>
+        <label class="field" id="walkByRow">Finish walking by <input type="time" id="walkBy"></label>
+        <p class="sub dim" id="walkModeNote"></p>
+        <label class="switch"><input type="checkbox" id="warmup"> Warm up before each walk (march, leg swings, heel raises, about 1 min)</label>
+        <label class="switch"><input type="checkbox" id="cooldown"> Cool down after each walk (calves, quads, hips)</label>
+        <label class="switch"><input type="checkbox" id="walkCounts"> A walk with its cool-down counts as a stretch break (keeps your stretch streak going)</label>
+        <label class="switch"><input type="checkbox" id="midCue"> Halfway nudge: roll your shoulders and tuck your chin while you walk</label>
+      </div>
     </section>
 
     <!-- ================= LIBRARY ================= -->
@@ -198,10 +303,49 @@
     </div>
   </div>
 
+
+  <!-- ================= WALK SESSION ================= -->
+  <div id="walker" class="player hidden" role="dialog" aria-modal="true" aria-label="Walk session">
+    <div class="player-top">
+      <div id="wkTitle" class="dim">Walk</div>
+      <button id="wkClose" class="btn ghost" aria-label="End walk">End</button>
+    </div>
+    <div class="player-body">
+      <div class="stage"><svg id="wkFig" viewBox="0 0 200 200" aria-hidden="true"></svg></div>
+      <div class="pinfo">
+        <h2 id="wkHead">Walking</h2>
+        <div class="walk-time"><div id="wkTime">0:00</div><div class="dim" id="wkTimeSub"></div></div>
+        <div class="goalbar"><div id="wkSessFill" class="sessfill"></div></div>
+        <div class="walk-stats">
+          <div><b id="wkSteps">0</b><span>steps this walk</span></div>
+          <div><b id="wkToday">0</b><span id="wkTodaySub">of 5,000 today</span></div>
+        </div>
+        <div class="goalbar"><div id="wkFill" class="stepfill"></div></div>
+        <div class="speed-ctl">
+          <button id="wkSlower" class="btn" aria-label="Slower">−</button>
+          <div><b id="wkSpeed">2.5</b> mph<small id="wkSpm" class="dim"></small></div>
+          <button id="wkFaster" class="btn" aria-label="Faster">+</button>
+        </div>
+        <div class="row center">
+          <button id="wkPause" class="btn primary">Pause</button>
+          <button id="wkFinish" class="btn ghost">Finish walk</button>
+        </div>
+        <p id="wkNote" class="sub dim center-text">Match the speed here to your treadmill. Change it any time.</p>
+      </div>
+    </div>
+    <div id="wkDone" class="done hidden">
+      <div class="big-emoji" id="wkDoneEmoji">👟</div>
+      <h2 id="wkDoneHead">Walk done</h2>
+      <p id="wkDoneText" class="sub"></p>
+      <div class="row center" id="wkDoneBtns"></div>
+    </div>
+  </div>
+
   <div id="toast" class="toast hidden"></div>
 
   <script src="figure.js?v=1"></script>
-  <script src="stretches.js?v=1"></script>
-  <script src="app.js?v=1"></script>
+  <script src="stretches.js?v=2"></script>
+  <script src="walk.js?v=2"></script>
+  <script src="app.js?v=2"></script>
 </body>
 </html>

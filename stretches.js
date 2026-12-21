@@ -13,6 +13,7 @@
     back: 'Back & hips',
     posture: 'Posture',
     eyes: 'Eyes',
+    legs: 'Legs & feet',
   };
 
   const REST_FRONT = { base: 'front' };
@@ -214,7 +215,66 @@
       rest: REST_FRONT,
       pose: { base: 'front', lu: 30, lul: 0.5, lf: 174, lh: 176, ru: -30, rul: 0.5, rf: -174, rh: -176, lo: 0.5, ro: 0.5, blink: 1 },
     },
+
+    // ---------- Legs & feet (walk warm-ups and cool-downs) ----------
+    {
+      id: 'march', name: 'March in place', area: 'legs', type: 'reps', seconds: 20, beat: 0.7,
+      cues: ['Stand tall next to the treadmill.', 'Lift one knee to about hip height, then the other, swinging your arms.',
+        'Easy pace. This wakes up your hips before you walk.'],
+      frames: [
+        { base: 'sideStand', lt: 75, ls: 5, rt: 0, rs: 0, lu: -25, lf: -10, ru: 30, rf: 60 },
+        { base: 'sideStand', lt: 0, ls: 0, rt: 75, rs: 5, lu: 30, lf: 60, ru: -25, rf: -10 },
+      ],
+    },
+    {
+      id: 'leg-swings', name: 'Leg swings', area: 'legs', type: 'reps', seconds: 20, beat: 0.9, sides: true,
+      cues: ['Hold the treadmill rail or a wall with one hand.', 'Swing the outside leg forward and back like a pendulum.',
+        'Let it get a little higher each swing. No forcing.'],
+      frames: [
+        { base: 'sideStand', lt: 40, ls: 30, lu: 70, lf: 80, lh: 85, ru: -10, rf: 0 },
+        { base: 'sideStand', lt: -30, ls: -35, lu: 70, lf: 80, lh: 85, ru: -10, rf: 0 },
+      ],
+    },
+    {
+      id: 'heel-raises', name: 'Heel raises', area: 'legs', type: 'reps', seconds: 20, beat: 1.4,
+      cues: ['Stand with your feet hip-width apart, a hand on the rail for balance.', 'Rise up onto your toes, pause, then lower slowly.',
+        'Gets your calves and ankles ready for walking.'],
+      frames: [
+        { base: 'sideStand', lu: 60, lf: 80, lh: 85 },
+        { base: 'sideStand', py: 88, lu: 66, lf: 86, lh: 90 },
+      ],
+    },
+    {
+      id: 'calf-wall', name: 'Standing calf stretch', area: 'legs', type: 'hold', seconds: 20, sides: true,
+      cues: ['Face a wall or the treadmill console and put your hands on it.', 'Step one foot back, heel down, back leg straight.',
+        'Lean forward until you feel the stretch in the back calf.'],
+      rest: { base: 'sideStand', lu: 60, lf: 80, lh: 85, ru: 58, rf: 78, rh: 85 },
+      pose: { base: 'sideStand', py: 100, torso: 168, lt: 28, ls: 0, rt: -35, rs: -35, lu: 78, lf: 78, lh: 80, ru: 76, rf: 76, rh: 80 },
+    },
+    {
+      id: 'quad-stand', name: 'Standing quad stretch', area: 'legs', type: 'hold', seconds: 20, sides: true,
+      cues: ['Hold the rail or a wall with one hand.', 'Bend the other knee and hold that ankle behind you.',
+        'Knees side by side, hips pushed slightly forward. Feel it down the front of the thigh.'],
+      rest: { base: 'sideStand' },
+      pose: { base: 'sideStand', lt: -12, ls: -150, lu: -26, lf: -28, lh: -30, ru: 70, rf: 80, rh: 85 },
+    },
+    {
+      id: 'hip-flexor', name: 'Standing hip flexor stretch', area: 'legs', type: 'hold', seconds: 20, sides: true,
+      cues: ['Take a long step forward into a small lunge, back heel lifted.', 'Tuck your tailbone under and squeeze the back glute.',
+        'Feel the stretch at the front of the back hip. Great after hours in a chair.'],
+      rest: { base: 'sideStand', lu: -30, lf: 23, lh: 10, ru: -26, rf: 25, rh: 10 },
+      pose: { base: 'sideStand', py: 110, lt: 50, ls: 0, rt: -40, rs: -55, lu: -30, lf: 23, lh: 10, ru: -26, rf: 25, rh: 10 },
+    },
   ];
+
+  // Walking pose for the treadmill screen and walk reminders (not a stretch, so not in the library).
+  const WALK = {
+    id: 'walk', name: 'Walk', area: 'legs', type: 'reps', seconds: 60, beat: 0.55,
+    frames: [
+      { base: 'sideStand', py: 97, lt: 22, ls: 6, rt: -22, rs: -32, lu: -22, lf: -8, lh: -8, ru: 24, rf: 50, rh: 50 },
+      { base: 'sideStand', py: 97, lt: -22, ls: -32, rt: 22, rs: 6, lu: 24, lf: 50, lh: 50, ru: -22, rf: -8, rh: -8 },
+    ],
+  };
 
   const SETUPS = {
     pc: {
@@ -225,17 +285,24 @@
     console: {
       name: 'Console gaming', blurb: 'Controller and couch: thumbs, wrists, rounded back and hips.',
       order: ['thumb-flex', 'chin-tuck', 'upper-back', 'finger-fan', 'seated-twist', 'wrist-circles', 'chest-opener', 'figure-four',
-        'stand-back', 'eye-20', 'neck-tilt', 'prayer', 'cat-cow', 'posture-reset', 'levator', 'hamstring', 'shake-out'],
+        'stand-back', 'eye-20', 'neck-tilt', 'prayer', 'cat-cow', 'posture-reset', 'hip-flexor', 'levator', 'hamstring', 'shake-out'],
     },
     desk: {
       name: 'Desk work', blurb: 'Long sitting sessions: neck, shoulders, back and eyes.',
       order: ['chin-tuck', 'shoulder-rolls', 'chest-opener', 'neck-tilt', 'seated-twist', 'wrist-flexor', 'cat-cow', 'levator', 'eye-20',
-        'hamstring', 'overhead-reach', 'posture-reset', 'neck-rotation', 'figure-four', 'palming', 'stand-back', 'cross-body', 'wrist-extensor', 'eye-moves'],
+        'hamstring', 'overhead-reach', 'posture-reset', 'hip-flexor', 'neck-rotation', 'figure-four', 'palming', 'stand-back', 'cross-body', 'quad-stand', 'wrist-extensor', 'eye-moves'],
     },
+  };
+
+  // Stretches that go before and after a walk. Lengths match the break-length setting.
+  const WALK_ROUTINES = {
+    warmup: ['march', 'leg-swings', 'heel-raises'],
+    cooldown: { quick: ['calf-wall', 'quad-stand'], standard: ['calf-wall', 'quad-stand', 'hip-flexor'],
+      long: ['calf-wall', 'quad-stand', 'hip-flexor', 'stand-back', 'hamstring'] },
   };
 
   const byId = Object.fromEntries(STRETCHES.map((s) => [s.id, s]));
   const duration = (s) => s.seconds * (s.sides ? 2 : 1);
 
-  window.Library = { AREAS, STRETCHES, SETUPS, byId, duration };
+  window.Library = { AREAS, STRETCHES, SETUPS, WALK, WALK_ROUTINES, byId, duration };
 })();
